@@ -1,7 +1,7 @@
 var path = require('path')
 var exec = require('../exec')
 
-var config = path.join(__dirname, '../webpack.config.js')
+var config = path.join(__dirname, '../webpack.umd.config.js')
 
 console.log('nwb: build-umd')
 exec(

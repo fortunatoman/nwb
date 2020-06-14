@@ -13,13 +13,13 @@ var ExtractTextPlugin = require('extract-text-webpack-plugin')
 var HtmlWebpackPlugin = require('html-webpack-plugin')
 
 var cwd = process.env.ORIGINAL_CWD
-var pkg = require('./getPackage')(cwd)
+var pkg = require(path.join(cwd, 'package.json'))
 
 module.exports = {
   devtool: 'source-map',
-  entry: path.join(cwd, 'demo/src/app.js'),
+  entry: path.join(cwd, 'demo/src/index.js'),
   output: {
-    filename: 'app.js',
+    filename: 'demo.js',
     path: path.join(cwd, 'demo/dist')
   },
   plugins: [
