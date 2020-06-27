@@ -1,73 +1,33 @@
 import path from 'path'
 
-import resolve from 'resolve'
+import glob from 'glob'
 
-import devServer from '../devServer'
-import getUserConfig from '../getUserConfig'
-import createWebpackConfig from '../createWebpackConfig'
+import serveReact from '../serveReact'
 
 export default function(args) {
-  let [cmd, entryPath] = args._
-
-  if (!entryPath) {
-    console.error(`${cmd}: the path to an entry module must be provided`)
+  if (args._.length === 1) {
+    console.log(`usage: nwb serve-react <entry module>`)
+  }
+  let entry = args._[1]
+  if (glob.sync(entry).length === 0) {
+    console.error(`entry module not found: ${path.join(process.cwd(), entry)}`)
     process.exit(1)
   }
 
-  let cwd = process.cwd()
-  let entry = path.resolve(entryPath)
-  let port = args.port || 3000
-  let reactPath
-  try {
-    reactPath = resolve.sync('react', {basedir: cwd})
-  }
-  catch (e) {
-    console.error(`${cmd}: React must be installed locally`)
-    process.exit(1)
-  }
-  let userConfig = getUserConfig(args.config)
-  let webpackConfig = createWebpackConfig(cwd, {
-    server: true,
-    devtool: 'eval-source-map',
-    entry: [
-      // Polyfill EventSource for IE, as webpack-hot-middleware/client uses it
-      require.resolve('eventsource-polyfill'),
-      require.resolve('webpack-hot-middleware/client'),
-      entry
-    ],
+  serveReact(args, {
+    entry,
     output: {
-      path: path.resolve('public/build'),
       filename: 'app.js',
-      publicPath: '/build/'
+      path: __dirname,
+      publicPath: '/'
     },
-    loaders: {
-      babel: {
-        query: {
-          loose: 'all',
-          plugins: [
-            require.resolve('babel-plugin-react-display-name'),
-            require.resolve('babel-plugin-react-transform')
-          ],
-          extra: {
-            'react-transform': {
-              transforms: [{
-                transform: require.resolve('react-transform-hmr'),
-                imports: [reactPath],
-                locals: ['module']
-              }, {
-                transform: require.resolve('react-transform-catch-errors'),
-                imports: [reactPath, require.resolve('redbox-noreact')]
-              }]
-            }
-          }
-        }
+    plugins: {
+      html: {
+        template: require.resolve('html-webpack-template/index.html'),
+        appMountId: args['mount-id'] || 'app',
+        mobile: true,
+        title: args.title || 'serve-react'
       }
     }
-  }, userConfig.webpack)
-
-  devServer(webpackConfig, {
-    noInfo: !args.info,
-    port,
-    staticPath: path.resolve('public')
   })
 }

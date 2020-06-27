@@ -2,10 +2,11 @@
   "name": "{{name}}",
   "version": "0.0.1",
   "description": "Describe {{name}} here",
+  "private": true,
   "scripts": {
-    "build": "nwb build-react-app",
+    "build": "nwb build",
     "clean": "nwb clean",
-    "start": "nwb serve-react-app",
+    "start": "nwb serve",
     "test": "nwb test"
   },
   "dependencies": {

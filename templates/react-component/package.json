@@ -1,0 +1,27 @@
+{
+  "name": "{{name}}",
+  "version": "0.0.1",
+  "description": "{{name}} React component",
+  "scripts": {
+    "build": "nwb build",
+    "start": "nwb serve",
+    "test": "nwb test"
+  },
+  "dependencies": {
+  },
+  "peerDependencies": {
+    "react": "{{reactVersion}}",
+  },
+  "devDependencies": {
+    "nwb": "^{{nwbVersion}}",
+    "react": "{{reactVersion}}",
+    "react-dom": "{{reactVersion}}"
+  },
+  "author": "",
+  "homepage": "",
+  "license": "MIT",
+  "repository": "",
+  "keywords": [
+    "react-component"
+  ]
+}
